@@ -7,25 +7,23 @@
 @media(max-width:800px){body{padding:10px 10px 28px;font-size:14px}header h1{font-size:21px}section{padding:13px;margin:11px 0}h2{font-size:16px}.grid,.grid.two,.filter-panel,.api-cards{grid-template-columns:1fr}.actions button,.api-card button{width:100%}.actions{align-items:stretch;flex-direction:column}.keyline{flex-wrap:wrap}.keyline input{min-width:180px}.desktop-table{display:none}.mobile-results{display:block}.skin-card{padding:14px;border:1px solid #35516a;border-radius:13px;background:#101b2b;margin:10px 0}.skin-title{font-weight:700;font-size:15px;margin-bottom:10px;line-height:1.35}.skin-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.skin-stat{font-size:12px;color:#a9b9cc}.skin-stat strong{display:block;font-size:15px;color:#eef5ff;margin-top:3px}.skin-stat.positive strong{color:#8af0b5}.skin-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.skin-links a{padding:9px 12px;background:#244364;border-radius:8px;text-decoration:none;font-weight:600}.skin-links .linkbuff{background:#1b553c}.searchtools input{max-width:none}#item_search,#sort_by{width:100%;max-width:none!important}#status{overflow-wrap:anywhere}input,select,button{font-size:16px}}
 .scroll{max-width:100%;-webkit-overflow-scrolling:touch}.desktop-table{max-width:100%}@media(max-width:380px){body{padding:8px}section{padding:10px}.keyline input{min-width:0}.skin-stats{grid-template-columns:1fr}.skin-title{overflow-wrap:anywhere}} 
 
-[hidden]{display:none!important}.sale-row{padding:14px;margin:12px 0;border:1px solid #35516a;background:#101b2a;border-radius:12px}.sale-row h3{font-size:15px;overflow-wrap:anywhere;margin:0 0 6px}.sale-row p{margin:6px 0}.sale-row .actions{margin-top:10px}.sale-row details{margin-top:8px}.sale-history{white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.fold-section{margin:14px 0;border:1px solid #2b3a50;border-radius:14px;background:#151e2c;box-shadow:0 4px 14px #050b161f}
+.fold-section>summary,.fold-inset>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:650;padding:17px 18px;color:#e8eff8}
+.fold-section>summary::-webkit-details-marker,.fold-inset>summary::-webkit-details-marker{display:none}
+.fold-section>summary:after,.fold-inset>summary:after{content:"";display:block;flex:none;width:9px;height:9px;border-right:2px solid #9bb4d3;border-bottom:2px solid #9bb4d3;transform:rotate(45deg);transition:transform .18s}
+.fold-section[open]>summary:after,.fold-inset[open]>summary:after{transform:rotate(225deg)}
+.fold-section>summary:focus-visible,.fold-inset>summary:focus-visible{outline:2px solid #70b0ff;outline-offset:-4px;border-radius:12px}
+.fold-section>.fold-inner{padding:0 18px 18px}
+.fold-inset{margin-top:8px;border:1px solid #32435a;border-radius:10px;background:#101827}
+.fold-inset>.fold-inner{padding:2px 14px 16px}
+.fold-section[open]>summary,.fold-inset[open]>summary{color:#bcdbff}
+@media(max-width:700px){.fold-section>summary,.fold-inset>summary{padding:14px;font-size:15px}.fold-section>.fold-inner{padding:0 14px 14px}.fold-inset>.fold-inner{padding:0 12px 14px}}
 </style></head><body>
 <header><div><h1>Pulse Arbitrage Agent <span class="pill">Cloud · ПК + телефон</span></h1><div class="muted">BUFF163 → Market.CSGO / Market.Dota2 · только аналитика и ссылки</div></div><span class="pill">Веб-приложение · телефон и ПК</span></header>
-<nav class="tabbar" aria-label="Разделы приложения"><button type="button" id="nav_market" class="active" onclick="switchModule(false)" aria-pressed="true">Поиск предметов</button><button type="button" id="nav_sales" onclick="switchModule(true)" aria-pressed="false">Мои продажи</button></nav>
-<section id="sales_panel" hidden>
-<h2>Мои продажи · данные Market API</h2>
-<p class="hint">Этот раздел загружает твои объявления из API Market.CSGO и Market.Dota2, а затем сравнивает цены с опубликованными минимальными предложениями. Вручную добавлять предметы не нужно. Агент не размещает объявления и не изменяет их стоимость.</p>
-<div class="info-bar"><span id="sales_active">На продаже: —</span><span id="sales_lower">Минимальная цена ниже: —</span><span id="sales_sold">После продажи: —</span></div>
-<div class="actions"><button type="button" onclick="loadMarketSales()">Обновить объявления</button><button type="button" class="secondary" onclick="diagnoseMarket('dota2')">Проверить авторизацию Dota 2</button><button type="button" class="secondary" onclick="diagnoseMarket('csgo')">Проверить авторизацию CS2</button></div>
-<p class="hint">Ключи аккаунтов читаются самим сервером из <code>MARKET_CSGO_API_KEY</code> и <code>MARKET_DOTA2_API_KEY</code> в Render. После замены ключа сервер автоматически использует новое значение. Если Market вернул 401, автоматические повторные запросы с отклонённым ключом приостанавливаются до его замены или успешной проверки авторизации. Выдавать постоянный API-ключ из браузерной сессии агент не пытается.</p>
-<p id="sales_message" class="hint" role="status" aria-live="polite">Для первой загрузки открой вкладку «Мои продажи».</p>
-<pre id="market_diagnostics" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere">Для проверки ошибки 401 нажми «Проверить авторизацию Dota 2». Проверка выполняется только по нажатию и делает два безопасных запроса чтения.</pre>
-<div id="sales_sources" class="info-bar"></div>
-<div id="sales_list"></div>
-<p class="hint">«Минимальная цена ниже» означает сравнение обычных предложений по названию, без учёта редкого float или других индивидуальных особенностей. Для безопасности API-ключа запросы к Market API идут через единую очередь: максимум 4 запроса за любую секунду (CS2 + Dota 2, включая получение цен). Это ниже лимита площадки 5 запросов в секунду. Проверка в пределах 2 минут использует серверный кеш. На бесплатном Render непрерывная фоновая работа не гарантируется.</p>
-</section>
-<div id="market_panel">
 
-<section><h2>Единое облачное приложение</h2><p class="hint">Открывай этот HTTPS-адрес на компьютере или телефоне из любой сети. На обоих устройствах используется один сервер и общий список результатов. Сканирование запускается здесь, без EXE. Для защиты аккаунта используется пароль хостинга. API-ключ рекомендуется задавать только в переменной окружения <code>PULSE_API_KEY</code>.</p><p class="hint">На бесплатном сервере приложение может останавливаться после периода бездействия, поэтому непрерывный мониторинг требует постоянно работающего хостинга.</p></section>
+
+<details class="fold-section intro-fold"><summary>О работе облачного приложения</summary><div class="fold-inner"><p class="hint">Открывай этот HTTPS-адрес на компьютере или телефоне из любой сети. На обоих устройствах используется один сервер и общий список результатов. Сканирование запускается здесь, без EXE. Для защиты аккаунта используется пароль хостинга. API-ключ рекомендуется задавать только в переменной окружения <code>PULSE_API_KEY</code>.</p><p class="hint">На бесплатном сервере приложение может останавливаться после периода бездействия, поэтому непрерывный мониторинг требует постоянно работающего хостинга.</p></div></details>
 <div class="notice">Данные рынка доступны только с действующим ключом Pulse и при наличии API-токенов. Реальную работу с твоим аккаунтом ещё не проверяли. Сигналы — предварительные оценки, не гарантия будущей цены. Автопокупки отсутствуют.</div>
 <section><h2>1. Быстрые фильтры</h2><div class="grid">
 <div class="field"><label for="cny_rub">Фактический курс ₽ за 1 ¥</label><input id="cny_rub" type="number" step="0.01" min="0.01" value="13.07"></div>
@@ -38,7 +36,7 @@
 <div class="field"><label for="min_sales_7d">Минимум продаж за 7 дней (0 = нет)</label><input id="min_sales_7d" type="number" step="1" min="0" value="0"></div>
 <div class="field"><label for="poll_minutes">Интервал мониторинга, минуты</label><input id="poll_minutes" type="number" step="1" min="1" value="30"></div>
 </div>
-<details open><summary>Цена продажи: сравнение минимальной цены и средней за месяц</summary><div class="filter-panel" style="margin-top:14px">
+<details><summary>Цена продажи: сравнение минимальной цены и средней за месяц</summary><div class="filter-panel" style="margin-top:14px">
 <div class="field"><label for="sale_price_model">Модель предполагаемой цены продажи</label><select id="sale_price_model"><option value="safe" selected>Осторожная: минимум из двух цен</option><option value="min">Минимальная цена на Market</option><option value="average">Средняя за 30 дней (может быть выше рынка)</option></select></div>
 <div class="field"><label for="sale_discount_pct">Уценка для ускорения продажи, %</label><input id="sale_discount_pct" type="number" min="0" max="20" step="0.5" value="1"></div>
 </div><p class="hint">Осторожная оценка = min(средняя цена за 30 дней; минимальное предложение Market × (1 − уценка/100)). Другие модели могут переоценивать скорость продажи. Доход уже учитывает коэффициент 0,9025.</p></details>
@@ -52,7 +50,7 @@
 </div><input type="hidden" id="blacklist"></div>
 </div><p class="hint">Тип и качество заполняются автоматически из данных Pulse. Пока предметы не загружены, разрешены все типы и качества. Ужесточение фильтров сразу скрывает неподходящие строки. Чтобы увидеть новые варианты после смягчения фильтра, повтори сканирование.</p></details>
 <div class="actions"><button class="secondary" onclick="saveConfig()">Сохранить на сервере</button><button type="button" class="secondary" onclick="if(confirm('Загрузить настройки сервера? Несохранённые изменения будут потеряны.'))location.reload()">Загрузить с сервера</button><div id="save_feedback" class="hint" role="status" aria-live="polite">Сохрани изменения на сервере. На другом устройстве нажми «Загрузить с сервера» или обнови страницу.</div></div></section>
-<section><h2>2. Подключение Pulse TradeOn</h2>
+<section id="pulse-scan"><h2>2. Сканирование Pulse</h2><details class="fold-inset"><summary>Подключение API и параметры сканирования</summary><div class="fold-inner">
 <div class="field"><label for="api_key">API-ключ Pulse</label><div class="keyline"><input id="api_key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ключ на сервере в PULSE_API_KEY" oninput="keyState()"><button type="button" class="secondary" id="show_key" onclick="toggleAPIKey()">Показать</button></div></div>
 <div class="hint"><span id="key_state" class="warn">Ключ не введён</span> · API-ключ хранится в оперативной памяти и, если включена опция ниже, защищённо сохраняется Windows DPAPI для твоего пользователя. В CSV и логи ключ не добавляется.</div>
 <label class="opt"><input id="remember_api" type="checkbox" checked> Запоминать API-ключ между запусками EXE (защита Windows DPAPI)</label>
@@ -69,8 +67,8 @@
 Авторизация: заголовок <code>Api-Key</code>. Рынки: <code>Buff / CNY</code> и <code>Tm / RUB</code>.
 </div><div class="hint" id="api-cost">Оценка расхода: 8 токенов за проверку (при выборе обеих игр, 1 страницы и без MarketInfo).</div>
 <details><summary>Telegram-уведомления (необязательно)</summary><label class="opt"><input id="telegram_enabled" type="checkbox">Отправлять сигналы, найденные через настоящий API (до 5 новых за цикл)</label><label class="opt"><input type="checkbox" id="remember_telegram"> Запоминать токен Telegram защищённо</label><div class="grid two"><div class="field"><label for="telegram_token">Токен Telegram-бота</label><input id="telegram_token" type="password" autocomplete="off"></div><div class="field"><label for="telegram_chat">Chat ID</label><input id="telegram_chat" autocomplete="off"></div></div><p class="hint">При включённой опции токен шифруется Windows DPAPI; в JSON настроек не записывается. Telegram-сеть с твоими реквизитами ещё не проверена.</p></details>
-<div class="actions"><button onclick="scanLive()">Сканировать Pulse API</button><button class="secondary" onclick="scanBudgetCheck()">Проверка API — до 8 токенов</button><button class="secondary" id="monitorBtn" onclick="toggleMonitor()">Включить мониторинг</button><button class="secondary" onclick="location.href='/api/csv?view=all'">Скачать отобранные предметы CSV</button></div><p id="status" class="muted">Готов к первому сканированию.</p></section>
-<section id="extra-apis"><h2>3. Дополнительные возможности Pulse API</h2><p class="hint">Эти запросы выполняются только по кнопке. Отдельные методы могут расходовать API-токены. Результат отображается ниже и не изменяет автоматически фильтры или цену продажи.</p>
+</div></details><div class="actions"><button onclick="scanLive()">Сканировать Pulse API</button><button class="secondary" onclick="scanBudgetCheck()">Проверка API — до 8 токенов</button><button class="secondary" id="monitorBtn" onclick="toggleMonitor()">Включить мониторинг</button><button class="secondary" onclick="location.href='/api/csv?view=all'">Скачать отобранные предметы CSV</button></div><p id="status" class="muted">Готов к первому сканированию.</p></section>
+<details id="extra-apis" class="fold-section"><summary>Дополнительные возможности Pulse API</summary><div class="fold-inner"><p class="hint">Эти запросы выполняются только по кнопке. Отдельные методы могут расходовать API-токены. Результат отображается ниже и не изменяет автоматически фильтры или цену продажи.</p>
 <div class="grid">
 <div class="field"><label for="extra_game">Игра для дополнительных запросов</label><select id="extra_game"><option value="CsGo">CS2</option><option value="Dota2">Dota2</option></select></div>
 <div class="field"><label for="extra_market">Площадка для аналитики</label><select id="extra_market"><option value="Tm">Market.CSGO / Market.Dota2 (RUB)</option><option value="Buff">BUFF (CNY)</option></select></div>
@@ -92,14 +90,13 @@
 <textarea id="extra_compare_json" spellcheck="false" placeholder='{"game":"CsGo","currency":"RUB","firstMarket":"Buff","secondMarket":"Tm", ...}'></textarea>
 <div class="actions"><button class="secondary" onclick="callExtra('compare_tables')">Выполнить CompareTables</button><span class="hint">POST · 2 токена. Возможны ошибки валидации при неподходящих правилах.</span></div></details>
 <p id="extra_status" class="hint" role="status" aria-live="polite">Результат дополнительного метода появится здесь.</p><pre id="api_debug" aria-label="Ответ дополнительного API">—</pre>
-</section>
+</div></details>
 <section><h2>4. Скины, прошедшие фильтры</h2><p class="hint" id="notice">В списке только предметы с положительной чистой прибылью, достаточным ROI и количеством продаж. Остальные скрыты и не попадают в CSV. Ссылки проверяются по игре: если BUFF не даёт прямую карточку, открывается поиск по названию в нужной игре; Market.CSGO открывает карточку по названию, Market.Dota2 — только подтверждённый /item/ URL.</p><div class="info-bar" id="counts"></div><p id="reject_stats" class="hint" aria-live="polite">Диагностика появится после сканирования.</p>
 <div class="searchtools"><input id="item_search" placeholder="Найти скин по названию…" aria-label="Поиск по найденным предметам" oninput="changeSearch()"><select id="sort_by" style="max-width:240px" aria-label="Сортировка" onchange="drawItems()"><option value="roi">ROI ↓</option><option value="profit">Прибыль ₽ ↓</option><option value="sales">Продажи 30д ↓</option><option value="cost">Себестоимость ₽ ↑</option><option value="name">Название A–Z</option></select><span id="shownCount" class="hint">Предметов: 0</span></div>
 <div id="mobile_results" class="mobile-results" aria-live="polite"></div><div class="scroll desktop-table"><table><thead><tr><th>Предмет</th><th>Игра</th><th>BUFF ¥</th><th>Себест. ₽</th><th>Мин. Market ₽</th><th>Средняя 30д ₽</th><th>Ожидаемая продажа ₽</th><th>Прибыль ₽</th><th>ROI</th><th>Продаж / 7д</th><th>Продаж / 30д</th><th>Статус / причина</th><th>Ссылка BUFF</th><th>Market</th></tr></thead><tbody id="results"></tbody></table></div>
 <div class="pager"><span id="page_label" class="hint"></span><button type="button" class="secondary" onclick="movePage(-1)" id="page_prev">Назад</button><button type="button" class="secondary" onclick="movePage(1)" id="page_next">Вперёд</button></div>
 <details><summary>Структура данных BaseInfos</summary><pre id="baseshape"></pre></details>
 </section><div class="hint" style="padding:18px">Результаты предварительные. Для постоянного фонового мониторинга нужен работающий сервер.</div>
-</div>
 <script>
 let cloudAPIReady=false;
 let isCloud=true;
@@ -310,93 +307,5 @@ showCost();
  refresh();setInterval(refresh,2500)
 })();
 
-
-let salesLoadedAt='';
-const saleStatusNames={'1':'На продаже','2':'Продан — нужна передача','7':'Ожидает подтверждения покупателем'};
-function switchModule(sales){
- document.getElementById('sales_panel').hidden=!sales;
- document.getElementById('market_panel').hidden=sales;
- for(const [id,active] of [['nav_market',!sales],['nav_sales',sales]]) {
-  const e=document.getElementById(id);e.classList.toggle('active',active);e.setAttribute('aria-pressed',String(active));
- }
- if(sales)loadMarketSales();
-}
-function salePrice(n,currency){
- const f=Number(n);
- return Number.isFinite(f)?f.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+String(currency||'RUB'):'—';
-}
-function saleUpdatedAt(s){const d=new Date(s);return s&&!isNaN(d.valueOf())?d.toLocaleString('ru-RU'):'—'}
-
-async function diagnoseMarket(platform){
- const box=document.getElementById('market_diagnostics');
- box.textContent='Проверяю авторизацию Market API на сервере…';
- try {
-   const url='/api/market-diagnostics?platform='+encodeURIComponent(platform);
-   const r=await fetch(url,{cache:'no-store'});
-   if(r.status===401){
-     box.textContent='HTTP 401 от самого Pulse Agent. Это не отказ Market.Dota2: проверь вход в наш сайт (логин admin и пароль приложения в Render).';
-     return;
-   }
-   if(!r.ok)throw Error('HTTP '+r.status+' от Pulse Agent');
-   const x=await r.json();
-   const describe=(o)=>!o?'не проверено':o.http_status?'HTTP '+o.http_status+(o.api_success?' · success=true':'')+(o.error?' · '+o.error:''):'Нет HTTP-ответа'+(o.error?' · '+o.error:'');
-   box.textContent=[
-      'Источник ответа: '+String(x.origin||'Pulse Agent'),
-      'Площадка: '+String(x.market_host||''),
-      'Ключ в Render: '+(x.key_configured?'обнаружен':'НЕ НАСТРОЕН'),
-      'Отпечаток текущего ключа: '+String(x.key_revision||'—')+' (не сам ключ)',
-      'Тест авторизации аккаунта (get-money): '+describe(x.account_check),
-      'Тест списка объявлений (items): '+describe(x.listings_check),
-      'Итог: '+String(x.problem||'Неизвестен')
-   ].join('\n');
- } catch(e){
-   box.textContent='Не удалось получить диагностические данные от Pulse Agent: '+e.message;
- }
-}
-
-async function loadMarketSales(){
- const msg=document.getElementById('sales_message');
- msg.textContent='Читаю объявления и рыночные цены через API…';
- try{
-  const resp=await fetch('/api/sales-tracker',{cache:'no-store'});
-  if(resp.status===401)throw Error('401 от самого Pulse Agent: повторно войди под admin (это не ошибка Market API)');
-  if(!resp.ok)throw Error('HTTP '+resp.status+' от Pulse Agent');
-  const data=await resp.json();
-  const listings=Array.isArray(data.listings)?data.listings:[];
-  const active=listings.filter(x=>x.status==='1');
-  const undercut=active.filter(x=>x.is_below===true);
-  const sold=listings.filter(x=>x.status==='2'||x.status==='7');
-  setText('sales_active','На продаже: '+active.length);
-  setText('sales_lower','Минимальная цена ниже: '+undercut.length);
-  setText('sales_sold','После продажи: '+sold.length);
-  const sources=document.getElementById('sales_sources');sources.replaceChildren();
-  for(const source of data.sources||[]){
-    const e=document.createElement('span');
-    e.textContent=source.market+': '+(source.connected?(source.error?'Ошибка — '+source.error:'объявлений: '+source.count):'не подключён');
-    if(source.error)e.classList.add('warn');
-    sources.append(e);
-  }
-  const list=document.getElementById('sales_list');list.replaceChildren();
-  for(const item of listings){
-    const card=document.createElement('article');card.className='sale-row';
-    const h=document.createElement('h3');h.textContent=item.name;card.append(h);
-    const p=document.createElement('p');p.textContent=item.market+' · '+(saleStatusNames[item.status]||'Статус '+item.status)+' · Твоя цена: '+salePrice(item.price,item.currency);card.append(p);
-    if(item.status==='1'){
-       const quote=document.createElement('p');
-       if(item.has_quote) {
-           quote.textContent='Минимальная цена рынка: '+salePrice(item.lowest_price,item.currency)+(item.is_below?' · ниже твоей на '+salePrice(item.price-item.lowest_price,item.currency):' · твоя цена не выше минимальной');
-           quote.className=item.is_below?'warn':'success';
-       } else {quote.textContent='Нет котировки для точного сравнения';quote.className='muted'}
-       card.append(quote);
-       const q=document.createElement('p');q.className='hint';q.textContent='Позиция в очереди: '+item.queue_position+(item.price_checked_at?' · котировка: '+saleUpdatedAt(item.price_checked_at):'');card.append(q);
-    }
-    list.append(card);
-  }
-  if(!listings.length){const el=document.createElement('p');el.className='empty';el.textContent='Нет объявлений в подключённых аккаунтах или не настроен ключ Market API.';list.append(el)}
-  salesLoadedAt=data.generated_at||'';
-  msg.textContent='Последняя загрузка: '+saleUpdatedAt(salesLoadedAt)+(data.cached?' · из серверного кеша':' · через API')+'.';
- }catch(e){msg.textContent='Ошибка загрузки Market API: '+e.message}
-}
-setInterval(()=>{if(!document.hidden&&!document.getElementById('sales_panel').hidden)loadMarketSales()},120000);
 
 </script></body></html>
