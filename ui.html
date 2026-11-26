@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Pulse Agent — телефон и ПК</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b1115"><title>Pulse Agent — Trader Pro</title>
 <style>
 :root{color-scheme:dark;font:14px system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:#0c121d;color:#e8eff8}*{box-sizing:border-box}body{max-width:1360px;margin:0 auto;padding:22px 18px 38px}header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}h1{font-size:26px;margin:0 0 4px;letter-spacing:-.5px}h2{font-size:17px;margin:0 0 14px}p{line-height:1.55}.muted{color:#a5b6cd}.small{font-size:12px}.pill{display:inline-block;border-radius:50px;background:#18344b;color:#b9e2ff;font-weight:600;font-size:12px;padding:5px 10px}section{padding:18px;border:1px solid #2b3a50;border-radius:14px;background:#151e2c;margin:14px 0;box-shadow:0 4px 14px #050b161f}.notice{border-left:3px solid #f0b971;background:#292436;padding:11px 14px;border-radius:8px;color:#f3d49c;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.grid.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.field{display:flex;flex-direction:column;gap:6px}label{font-size:12px;font-weight:600;color:#c7d4e7}input,select{border-radius:9px;border:1px solid #3c5069;background:#0e1623;color:#fff;font:inherit;padding:11px;min-width:0;width:100%}input:focus,select:focus{outline:2px solid #5c9ce0;outline-offset:1px}input[type=checkbox]{width:auto;accent-color:#619cda}.keyline{display:flex;gap:9px}.keyline input{flex:1}button{font:inherit;padding:11px 15px;border:1px solid #467bb7;border-radius:9px;background:#2864a3;color:#fff;font-weight:600;cursor:pointer}button:hover{filter:brightness(1.12)}button.secondary{background:#263951;border-color:#415773}button[disabled]{opacity:.65;cursor:default}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}.opt{display:flex;gap:9px;align-items:center;margin-top:11px}.success{color:#80e6ad}.warn{color:#f1c47c}.bad{color:#ff9ba9}.rule{height:1px;background:#2b3a50;margin:15px 0}.apiurls{background:#101725;border:1px solid #2d3e57;border-radius:8px;padding:10px;line-height:1.8;font-family:Consolas,ui-monospace,monospace;font-size:12px;overflow-wrap:anywhere}.apiurls a{color:#94c4ff}.hint{color:#acb9c9;font-size:12px;line-height:1.5;margin-top:8px}.info-bar{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-top:12px}.info-bar span{background:#132537;border:1px solid #27405b;border-radius:8px;padding:6px 10px;font-size:12px}table{min-width:1600px;width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #2c3b51;white-space:nowrap}th{color:#b7c7dc;font-size:12px}td{font-variant-numeric:tabular-nums}td a{color:#9ac8ff}.scroll{overflow:auto}#status{background:#0e1623;border:1px solid #354761;border-radius:9px;padding:10px 12px;min-height:37px}pre{background:#0e1623;border:1px solid #334761;border-radius:8px;padding:12px;overflow:auto;max-height:275px;font-size:12px}details{margin-top:14px;border:1px solid #32435a;padding:12px;border-radius:9px}summary{cursor:pointer;font-weight:600}a{color:#a3caff}.tabbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabbar button{background:#243a56;border-color:#3f5b80}.tabbar button.active{background:#296aad;border-color:#68b0ff}.searchtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.searchtools input{max-width:420px}.tag{display:inline-block;padding:4px 8px;border-radius:8px;background:#314255;color:#e8eff8;font-size:12px;white-space:normal;max-width:290px}.tag.pass{background:#184f35;color:#b9ffda}.tag.missing{background:#493e25;color:#f9dca3}.tag.reject{background:#54343a;color:#ffb3be}.linkbuff{display:inline-block;padding:7px 11px;border-radius:8px;background:#1b553c;color:#b4ffd7;font-weight:700;text-decoration:none;white-space:nowrap}.linkbuff:hover{background:#207044}.empty{padding:20px;color:#b6c3d2;text-align:center}.pager{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:10px}
 .filter-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.filter-panel .wide{grid-column:1/-1}.filter-panel textarea{width:100%;border-radius:9px;background:#0e1623;color:#fff;border:1px solid #3c5069;padding:11px;min-height:70px;font:inherit}.num{font-variant-numeric:tabular-nums}.calc{font-size:12px;color:#92b0ce}.price{color:#b6f0ff}.api-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}.api-card{border:1px solid #324963;border-radius:12px;background:#101b2a;padding:14px;display:flex;flex-direction:column;gap:8px}.api-card strong{font-size:15px}.api-card p{font-size:12px;color:#b9cce0;margin:0;flex:1}.api-card button{align-self:flex-start}.api-card small{color:#91acd0}.save-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.save-bar .hint{margin:0}.error-note{color:#ff9ba9}.save-note{color:#92e9b2}#api_debug{max-height:400px;white-space:pre-wrap;overflow-wrap:anywhere}select option{background:#162237}.micro{font-size:11px;color:#95b2cf}.fieldset{margin-top:12px;display:flex;gap:14px;flex-wrap:wrap}.fieldset label{font-size:13px;color:#d5e3f5;cursor:pointer}textarea{width:100%;background:#0e1623;border:1px solid #3c5069;color:#fff;padding:10px;border-radius:9px;font-family:Consolas,monospace;min-height:76px}
@@ -19,13 +19,212 @@
 .fold-inset>.fold-inner{padding:2px 14px 16px}
 .fold-section[open]>summary,.fold-inset[open]>summary{color:#bcdbff}
 @media(max-width:700px){.fold-section>summary,.fold-inset>summary{padding:14px;font-size:15px}.fold-section>.fold-inner{padding:0 14px 14px}.fold-inset>.fold-inner{padding:0 12px 14px}}
+
+/* Trader Pro · presentation layer only. No changes to pricing, API calls or filters. */
+:root{
+  --tp-bg:#0b1115;--tp-surface:#121b20;--tp-panel:#151f24;--tp-panel-soft:#19262b;
+  --tp-border:#2a3a3f;--tp-border-bright:#38535a;--tp-text:#e7f0f0;
+  --tp-muted:#93a8aa;--tp-teal:#29d6bb;--tp-teal-bright:#79f4df;--tp-teal-dim:#143b36;
+  --tp-amber:#f2c77e;--tp-red:#ff9296;
+  color-scheme:dark;background:var(--tp-bg);color:var(--tp-text);font:14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{max-width:1560px;margin:0 auto;padding:24px 26px 44px;background:transparent}
+body:before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:
+ radial-gradient(ellipse at 83% -10%,rgba(24,123,110,.11),transparent 47%),
+ linear-gradient(155deg,rgba(255,255,255,.015),transparent 48%);}
+::selection{background:#2c8174;color:#fff}
+a{color:#93e9d8;text-decoration-color:#4c998d}
+a:hover{color:#bcfff0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 20px 19px;margin-bottom:16px;background:linear-gradient(120deg,#142025,#10181c 72%);border:1px solid var(--tp-border);border-radius:16px;box-shadow:0 10px 32px #0003;position:relative;overflow:hidden}
+.topbar:after{content:"";position:absolute;height:2px;bottom:0;left:0;right:0;background:linear-gradient(90deg,var(--tp-teal),#3a7e78 35%,transparent 82%)}
+.brand-group{display:flex;align-items:center;gap:15px;min-width:0}
+.brand-mark{display:flex;align-items:center;justify-content:center;flex:none;width:54px;height:54px;border-radius:13px;background:#173e39;border:1px solid #3b8c7e;color:var(--tp-teal-bright);font-size:31px;font-weight:850;letter-spacing:-.09em;box-shadow:inset 0 0 18px #1e9e7d2c}
+.brand-mark-dot{color:#e9fbf6;margin-right:6px}
+.brand-copy{min-width:0}
+.eyebrow,.section-overline,.section-meta{font-size:10px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow{display:block;color:#8cbab4;margin-bottom:5px}
+.topbar h1{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0;font-size:26px;line-height:1.1;font-weight:800;letter-spacing:-.045em;color:#f7fbfa}
+.topbar h1 span{color:var(--tp-teal-bright)}
+.topbar h1 small{font-size:9px;letter-spacing:.17em;font-weight:850;border:1px solid #38675e;border-radius:4px;color:#a9e8dc;padding:4px 6px;margin-left:4px;white-space:nowrap}
+.brand-subtitle{font-size:11px;font-weight:650;letter-spacing:.055em;color:#92a8a9;margin:8px 0 0}
+.brand-subtitle span{color:var(--tp-teal)}
+.header-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.header-chip{font-size:11px;letter-spacing:.1em;font-weight:750;color:#c2d0d0;border:1px solid #304349;background:#19262b;border-radius:6px;padding:9px 11px;white-space:nowrap}
+.chip-separator{color:var(--tp-teal);margin:0 4px}
+.server-indicator{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:750;white-space:nowrap;color:#abbcbc;padding:9px 11px;background:#1a272a;border:1px solid var(--tp-border);border-radius:6px}
+.server-indicator:before{content:"";width:7px;height:7px;border-radius:50%;background:#899da0;box-shadow:0 0 0 3px #899da013;flex:none}
+.server-indicator.online{color:#a9f3dd}
+.server-indicator.online:before{background:var(--tp-teal);box-shadow:0 0 0 3px #29d6bb20}
+.server-indicator.offline{color:var(--tp-red)}
+.server-indicator.offline:before{background:var(--tp-red);box-shadow:0 0 0 3px #ff929622}
+section.panel,section:not(.panel){background:linear-gradient(155deg,#172227,#131c21);border:1px solid var(--tp-border);border-radius:14px;box-shadow:0 8px 24px #0002;padding:19px 20px;margin:14px 0}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:17px}
+.section-heading h2{font-size:20px;font-weight:760;letter-spacing:-.035em;margin:3px 0 0;color:#f0f8f6}
+.section-overline{color:var(--tp-teal)}
+.section-meta{color:#809a99;border:1px solid #304146;border-radius:5px;padding:7px 9px;white-space:nowrap}
+.section-note{color:var(--tp-muted);font-size:12px;line-height:1.45;margin:6px 0 0}
+label{color:#a8c1c1;font-weight:660;font-size:11px;letter-spacing:.01em}
+.field{gap:7px}
+.quick-panel>.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quick-panel .field{padding:12px 13px;background:#10191e;border:1px solid #26373c;border-radius:10px;min-width:0}
+input,select,textarea,.filter-panel textarea{background:#0c1519;color:#eef8f6;border:1px solid #33474a;border-radius:7px;padding:10px 12px;min-width:0;transition:border-color .16s,box-shadow .16s}
+input::placeholder,textarea::placeholder{color:#778f91}
+.quick-panel input{background:#16242a;border-color:#34474a;font-variant-numeric:tabular-nums;font-size:16px;font-weight:650;letter-spacing:.01em;padding:10px 11px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--tp-teal);box-shadow:0 0 0 3px #29d6bb25}
+input[type=checkbox]{accent-color:#23bca5}
+button{border:1px solid #3ba897;background:linear-gradient(180deg,#259981,#1c796d);color:#f8fffd;border-radius:8px;font-size:13px;font-weight:730;letter-spacing:.005em;padding:10px 15px;box-shadow:none;transition:background .16s,border-color .16s,transform .16s}
+button:hover{filter:none;background:#2fae96;border-color:#71dfc8}
+button:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--tp-teal-bright);outline-offset:3px}
+button.secondary{background:#1a292e;border-color:#355055;color:#c8dfdc}
+button.secondary:hover{background:#234046;border-color:#4c9b8d;color:#ecfffa}
+button[disabled]{opacity:.55}
+.actions{gap:8px;margin-top:14px}
+.hint,.muted{color:var(--tp-muted)}
+.notice{border:1px solid #5b4834;border-left:3px solid var(--tp-amber);background:#28251f;color:#e8c99b;line-height:1.5;font-size:12px;margin:13px 0;border-radius:9px}
+.notice,.apiurls,#status,pre{overflow-wrap:anywhere}
+.rule{background:var(--tp-border)}
+#status{display:flex;align-items:center;gap:9px;background:#0e191c;border:1px solid #2f4b49;color:#b9d7d1;padding:12px 13px;font-size:12px;font-weight:600;margin:13px 0 0;border-radius:8px}
+#status:before{content:"";display:block;flex:none;width:7px;height:7px;background:var(--tp-teal);border-radius:50%}
+.fold-section{background:#151e22;border:1px solid var(--tp-border);border-radius:13px;box-shadow:0 6px 20px #0002;margin:14px 0}
+.fold-section>summary,.fold-inset>summary{color:#cfe3e1;font-weight:750}
+.fold-section[open]>summary,.fold-inset[open]>summary{color:var(--tp-teal-bright)}
+.fold-section>summary:after,.fold-inset>summary:after{border-color:var(--tp-teal)}
+.fold-inset{background:#101b1f;border-color:#2b4247}
+details:not(.fold-section):not(.fold-inset){background:#142025;border-color:#2d4145;border-radius:9px}
+details:not(.fold-section):not(.fold-inset)>summary{color:#c4d9d6}
+details[open]:not(.fold-section):not(.fold-inset)>summary{color:var(--tp-teal-bright)}
+.api-card{background:#101c21;border:1px solid #2b4144;border-radius:10px;padding:15px}
+.api-card strong{color:#e7f5f1}
+.api-card p{color:var(--tp-muted)}
+.api-card small{color:#75bdb0}
+.apiurls{background:#0d171c;border-color:#2a4445;color:#bccdcb}
+.info-bar{gap:7px;margin:13px 0;align-items:stretch}
+.info-bar span{border:1px solid #2d4445;border-radius:6px;background:#102126;color:#a9c4c0;font-size:11px;letter-spacing:.01em;padding:7px 10px}
+.results-panel{position:relative}
+.results-panel .section-heading{margin-bottom:11px}
+.results-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.kpi{display:flex;flex-direction:column;align-items:flex-start;gap:5px;border:1px solid #2a4544;background:linear-gradient(135deg,#122927,#101f22);border-radius:9px;padding:12px 14px;min-width:0}
+.kpi span{font-size:11px;color:#8fbab0;font-weight:620}
+.kpi strong{font-size:23px;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:-.04em;color:#e6fffa;overflow-wrap:anywhere}
+.kpi:nth-child(2) strong,.kpi:nth-child(3) strong{color:var(--tp-teal-bright)}
+.kpi-note{font-size:10px;color:#809c99;margin:6px 0 14px}
+.searchtools{display:grid;grid-template-columns:minmax(180px,1fr) minmax(160px,230px) auto;gap:9px;align-items:center;margin:16px 0 13px}
+.searchtools input{max-width:none}
+.searchtools select{max-width:none!important}
+#shownCount{justify-self:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.results-panel .desktop-table{border:1px solid #2a4044;border-radius:9px;background:#0e171b;overflow-x:auto;max-width:100%;scrollbar-color:#375c57 #101c20}
+.signals-table{min-width:1450px;width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
+.signals-table th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#91abaa;background:#1c2b2e;border-bottom:1px solid #3b5b59;position:sticky;top:0;z-index:2;font-weight:730;line-height:1.3;padding:11px 10px}
+.signals-table td{border-bottom:1px solid #24363a;padding:9px 10px;color:#d4e4e1;white-space:nowrap;line-height:1.5;font-variant-numeric:tabular-nums}
+.signals-table td:first-child,.signals-table th:first-child{position:sticky;left:0;z-index:3;max-width:310px;min-width:220px;overflow:hidden;text-overflow:ellipsis;background:#111d21;box-shadow:1px 0 #314849}
+.signals-table th:first-child{z-index:4;background:#1c2b2e}
+.signals-table tbody tr:nth-child(2n) td{background:#111d21}
+.signals-table tbody tr:nth-child(2n) td:first-child{background:#111d21}
+.signals-table tbody tr:hover td{background:#1a3331}
+.signals-table tbody tr:hover td:first-child{background:#1a3331}
+.signals-table .profit-cell{color:#9cf6db;font-weight:760}
+.signals-table .roi-cell{font-weight:790;color:#8ff6d4;background:#14322f}
+.signals-table tbody tr:nth-child(2n) .roi-cell{background:#153731}
+.signals-table tbody tr:hover .roi-cell{background:#1a443d}
+.signals-table a{color:#81ead6;font-weight:680;text-decoration:none}
+.signals-table a:hover{text-decoration:underline}
+.signals-table .tag{max-width:220px}
+.price{color:#b7eee1}
+.tag{border:1px solid #41575b;background:#29383d;color:#d6e8e6;border-radius:5px;padding:3px 6px;font-size:11px}
+.tag.pass{background:#164236;border-color:#326956;color:#a2f4d5}
+.tag.missing{background:#393122;border-color:#6f5834;color:#f5cd8b}
+.tag.reject{background:#422a2c;border-color:#714346;color:#f0a8ac}
+.linkbuff{border:1px solid #2d7e66;background:#185444;color:#bcffe5;border-radius:6px;padding:6px 9px}
+.linkbuff:hover{background:#206c58}
+.pager{gap:8px}
+.pager #page_label{margin-right:6px}
+.save-note,.success{color:#8cf0d4}
+.error-note,.bad{color:#ff9ca4}
+.warn{color:#f2c77e}
+#notice,#reject_stats{font-size:12px}
+@media(max-width:1100px){
+ body{padding:16px}
+ .quick-panel>.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .topbar h1{font-size:23px}
+}
+@media(max-width:800px){
+ body{padding:10px 10px 28px}
+ .topbar{padding:14px;align-items:flex-start;gap:12px;margin-bottom:12px}
+ .brand-group{gap:10px}
+ .brand-mark{width:43px;height:43px;font-size:24px;border-radius:10px}
+ .topbar h1{font-size:22px}
+ .topbar h1 small{font-size:8px;padding:3px 5px}
+ .eyebrow{font-size:9px;letter-spacing:.09em}
+ .brand-subtitle{font-size:10px;letter-spacing:0}
+ .header-chip{display:none}
+ .header-tools{margin-left:auto}
+ .server-indicator{font-size:10px;padding:7px 8px;white-space:normal;max-width:115px}
+ section.panel,section:not(.panel){padding:15px 13px;margin:11px 0}
+ .section-heading{gap:8px;margin-bottom:13px}
+ .section-heading h2{font-size:17px}
+ .section-overline{font-size:9px}
+ .section-note{font-size:11px}
+ .section-meta{font-size:9px;letter-spacing:.08em;padding:6px}
+ .quick-panel>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .quick-panel .field{padding:10px;border-radius:8px}
+ .quick-panel input{font-size:16px;padding:9px 10px}
+ .quick-panel label{font-size:11px;line-height:1.25}
+ .actions{gap:8px}
+ .actions button,.api-card button{width:100%}
+ .searchtools{grid-template-columns:1fr 1fr;gap:8px}
+ #item_search{grid-column:1/-1}
+ #sort_by{grid-column:1}
+ #shownCount{grid-column:2;justify-self:end}
+ .results-kpis{gap:7px}
+ .kpi{padding:11px 10px}
+ .kpi strong{font-size:20px}
+ .kpi span{font-size:10px}
+ .desktop-table{display:none}
+ .mobile-results{display:block}
+ .skin-card{background:linear-gradient(155deg,#18272b,#111e23);border:1px solid #355451;border-radius:11px;padding:14px;margin:9px 0;box-shadow:0 6px 18px #0002}
+ .skin-card-top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between;margin-bottom:13px}
+ .skin-title{font-size:14px;line-height:1.4;color:#f3fffb;font-weight:750;margin:0;min-width:0;overflow-wrap:anywhere}
+ .roi-badge{flex:none;border:1px solid #367d68;background:#174639;color:#a0f5d6;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:850;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .skin-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .skin-stat{border:1px solid #283f42;border-radius:7px;background:#102024;padding:9px;color:#97b2b0;font-size:10px;min-width:0}
+ .skin-stat strong{color:#e6f4f1;font-size:14px;margin-top:5px;overflow-wrap:anywhere}
+ .skin-stat.positive{border-color:#376a5b;background:#142c29}
+ .skin-stat.positive strong{color:#98f4d4}
+ .skin-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+ .skin-links a,.skin-links .linkbuff{background:#1e3839;color:#b2ece2;border:1px solid #385957;display:flex;justify-content:center;align-items:center;text-align:center;padding:10px;border-radius:7px}
+ .skin-links .linkbuff{background:#185444;color:#c0ffe8}
+}
+@media(max-width:450px){
+ .topbar{flex-wrap:wrap}
+ .header-tools{margin-left:53px;justify-content:flex-start}
+ .server-indicator{max-width:none}
+ .section-meta{display:none}
+ .kpi{padding:10px 8px}
+ .kpi strong{font-size:18px}
+}
+@media(max-width:360px){
+ .quick-panel>.grid,.skin-stats{grid-template-columns:1fr}
+ .results-kpis{grid-template-columns:1fr}
+ .skin-links{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ button,input,select,textarea{transition:none}
+}
+
 </style></head><body>
-<header><div><h1>Pulse Arbitrage Agent <span class="pill">Cloud · ПК + телефон</span></h1><div class="muted">BUFF163 → Market.CSGO / Market.Dota2 · только аналитика и ссылки</div></div><span class="pill">Веб-приложение · телефон и ПК</span></header>
+<header class="topbar">
+<div class="brand-group"><div class="brand-mark" aria-hidden="true">P<span class="brand-mark-dot">.</span></div>
+<div class="brand-copy"><span class="eyebrow">TRADE INTELLIGENCE / MARKET ANALYTICS</span><h1>Pulse <span>Agent</span><small>TRADER PRO</small></h1><p class="brand-subtitle">BUFF163 <span aria-hidden="true">→</span> MARKET.CSGO / MARKET.DOTA2</p></div></div>
+<div class="header-tools"><span class="header-chip">CS2 <span class="chip-separator">/</span> DOTA 2</span><span class="server-indicator pending" id="cloud_indicator" role="status" aria-live="polite">Подключение к серверу…</span></div>
+</header>
 
 
 <details class="fold-section intro-fold"><summary>О работе облачного приложения</summary><div class="fold-inner"><p class="hint">Открывай этот HTTPS-адрес на компьютере или телефоне из любой сети. На обоих устройствах используется один сервер и общий список результатов. Сканирование запускается здесь, без EXE. Для защиты аккаунта используется пароль хостинга. API-ключ рекомендуется задавать только в переменной окружения <code>PULSE_API_KEY</code>.</p><p class="hint">На бесплатном сервере приложение может останавливаться после периода бездействия, поэтому непрерывный мониторинг требует постоянно работающего хостинга.</p></div></details>
 <div class="notice">Данные рынка доступны только с действующим ключом Pulse и при наличии API-токенов. Реальную работу с твоим аккаунтом ещё не проверяли. Сигналы — предварительные оценки, не гарантия будущей цены. Автопокупки отсутствуют.</div>
-<section><h2>1. Быстрые фильтры</h2><div class="grid">
+<section class="panel quick-panel" id="quick-filters"><div class="section-heading"><div><span class="section-overline">01 / РАСЧЁТ</span><h2>Быстрые фильтры</h2><p class="section-note">Цена, ликвидность и минимальная доходность</p></div><span class="section-meta">ОСНОВНОЕ</span></div><div class="grid">
 <div class="field"><label for="cny_rub">Фактический курс ₽ за 1 ¥</label><input id="cny_rub" type="number" step="0.01" min="0.01" value="13.07"></div>
 <div class="field"><label for="net_revenue_factor">Коэффициент чистой выручки</label><input id="net_revenue_factor" type="number" step="0.0001" min="0.0001" max="1" value="0.9025"></div>
 <div class="field"><label for="min_purchase_rub">Минимальная себестоимость ₽</label><input id="min_purchase_rub" type="number" step="1" min="0" value="500"></div>
@@ -50,7 +249,7 @@
 </div><input type="hidden" id="blacklist"></div>
 </div><p class="hint">Тип и качество заполняются автоматически из данных Pulse. Пока предметы не загружены, разрешены все типы и качества. Ужесточение фильтров сразу скрывает неподходящие строки. Чтобы увидеть новые варианты после смягчения фильтра, повтори сканирование.</p></details>
 <div class="actions"><button class="secondary" onclick="saveConfig()">Сохранить на сервере</button><button type="button" class="secondary" onclick="if(confirm('Загрузить настройки сервера? Несохранённые изменения будут потеряны.'))location.reload()">Загрузить с сервера</button><div id="save_feedback" class="hint" role="status" aria-live="polite">Сохрани изменения на сервере. На другом устройстве нажми «Загрузить с сервера» или обнови страницу.</div></div></section>
-<section id="pulse-scan"><h2>2. Сканирование Pulse</h2><details class="fold-inset"><summary>Подключение API и параметры сканирования</summary><div class="fold-inner">
+<section class="panel scan-panel" id="pulse-scan"><div class="section-heading"><div><span class="section-overline">02 / ИСТОЧНИК ДАННЫХ</span><h2>Сканирование Pulse</h2></div><span class="section-meta">API</span></div><details class="fold-inset"><summary>Подключение API и параметры сканирования</summary><div class="fold-inner">
 <div class="field"><label for="api_key">API-ключ Pulse</label><div class="keyline"><input id="api_key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ключ на сервере в PULSE_API_KEY" oninput="keyState()"><button type="button" class="secondary" id="show_key" onclick="toggleAPIKey()">Показать</button></div></div>
 <div class="hint"><span id="key_state" class="warn">Ключ не введён</span> · API-ключ хранится в оперативной памяти и, если включена опция ниже, защищённо сохраняется Windows DPAPI для твоего пользователя. В CSV и логи ключ не добавляется.</div>
 <label class="opt"><input id="remember_api" type="checkbox" checked> Запоминать API-ключ между запусками EXE (защита Windows DPAPI)</label>
@@ -91,9 +290,14 @@
 <div class="actions"><button class="secondary" onclick="callExtra('compare_tables')">Выполнить CompareTables</button><span class="hint">POST · 2 токена. Возможны ошибки валидации при неподходящих правилах.</span></div></details>
 <p id="extra_status" class="hint" role="status" aria-live="polite">Результат дополнительного метода появится здесь.</p><pre id="api_debug" aria-label="Ответ дополнительного API">—</pre>
 </div></details>
-<section><h2>4. Скины, прошедшие фильтры</h2><p class="hint" id="notice">В списке только предметы с положительной чистой прибылью, достаточным ROI и количеством продаж. Остальные скрыты и не попадают в CSV. Ссылки проверяются по игре: если BUFF не даёт прямую карточку, открывается поиск по названию в нужной игре; Market.CSGO открывает карточку по названию, Market.Dota2 — только подтверждённый /item/ URL.</p><div class="info-bar" id="counts"></div><p id="reject_stats" class="hint" aria-live="polite">Диагностика появится после сканирования.</p>
+<section class="panel results-panel" id="signals"><div class="section-heading"><div><span class="section-overline">03 / СИГНАЛЫ</span><h2>Скины, прошедшие фильтры</h2><p class="section-note">Сравнение BUFF163 → Market с учётом выбранных комиссий</p></div><span class="section-meta">РЕЗУЛЬТАТЫ</span></div><p class="hint" id="notice">В списке только предметы с положительной чистой прибылью, достаточным ROI и количеством продаж. Остальные скрыты и не попадают в CSV. Ссылки проверяются по игре: если BUFF не даёт прямую карточку, открывается поиск по названию в нужной игре; Market.CSGO открывает карточку по названию, Market.Dota2 — только подтверждённый /item/ URL.</p><div class="info-bar" id="counts"></div><p id="reject_stats" class="hint" aria-live="polite">Диагностика появится после сканирования.</p>
+<div class="results-kpis" aria-label="Сводка отобранных предметов">
+<div class="kpi"><span>В отборе</span><strong id="metric_candidates">0</strong></div>
+<div class="kpi"><span>Макс. ROI</span><strong id="metric_roi">—</strong></div>
+<div class="kpi"><span>Макс. прибыль*</span><strong id="metric_profit">—</strong></div>
+</div><p class="kpi-note">* Расчётная чистая прибыль на один предмет; не гарантированный результат.</p>
 <div class="searchtools"><input id="item_search" placeholder="Найти скин по названию…" aria-label="Поиск по найденным предметам" oninput="changeSearch()"><select id="sort_by" style="max-width:240px" aria-label="Сортировка" onchange="drawItems()"><option value="roi">ROI ↓</option><option value="profit">Прибыль ₽ ↓</option><option value="sales">Продажи 30д ↓</option><option value="cost">Себестоимость ₽ ↑</option><option value="name">Название A–Z</option></select><span id="shownCount" class="hint">Предметов: 0</span></div>
-<div id="mobile_results" class="mobile-results" aria-live="polite"></div><div class="scroll desktop-table"><table><thead><tr><th>Предмет</th><th>Игра</th><th>BUFF ¥</th><th>Себест. ₽</th><th>Мин. Market ₽</th><th>Средняя 30д ₽</th><th>Ожидаемая продажа ₽</th><th>Прибыль ₽</th><th>ROI</th><th>Продаж / 7д</th><th>Продаж / 30д</th><th>Статус / причина</th><th>Ссылка BUFF</th><th>Market</th></tr></thead><tbody id="results"></tbody></table></div>
+<div id="mobile_results" class="mobile-results" aria-live="polite"></div><div class="scroll desktop-table"><table class="signals-table"><thead><tr><th>Предмет</th><th>Игра</th><th>BUFF ¥</th><th>Себест. ₽</th><th>Мин. Market ₽</th><th>Средняя 30д ₽</th><th>Ожидаемая продажа ₽</th><th>Прибыль ₽</th><th>ROI</th><th>Продаж / 7д</th><th>Продаж / 30д</th><th>Статус / причина</th><th>Ссылка BUFF</th><th>Market</th></tr></thead><tbody id="results"></tbody></table></div>
 <div class="pager"><span id="page_label" class="hint"></span><button type="button" class="secondary" onclick="movePage(-1)" id="page_prev">Назад</button><button type="button" class="secondary" onclick="movePage(1)" id="page_next">Вперёд</button></div>
 <details><summary>Структура данных BaseInfos</summary><pre id="baseshape"></pre></details>
 </section><div class="hint" style="padding:18px">Результаты предварительные. Для постоянного фонового мониторинга нужен работающий сервер.</div>
@@ -181,6 +385,11 @@ function drawItems(){
  const sort=val('sort_by');filtered.sort((a,b)=>sort==='profit'?(b.profit_rub||0)-(a.profit_rub||0):sort==='sales'?(b.sales_30d||0)-(a.sales_30d||0):sort==='cost'?(a.cost_rub||0)-(b.cost_rub||0):sort==='name'?String(a.name||'').localeCompare(String(b.name||'')):(b.roi_pct||0)-(a.roi_pct||0));
  const totalPages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));pageIndex=Math.max(0,Math.min(pageIndex,totalPages-1));
  setText('shownCount',`Показано ${filtered.length} из ${arr.length}`);
+ setText('metric_candidates',String(filtered.length));
+ const topROI=filtered.reduce((best,c)=>Math.max(best,Number(c.roi_pct)||0),0);
+ const topProfit=filtered.reduce((best,c)=>Math.max(best,Number(c.profit_rub)||0),0);
+ setText('metric_roi',filtered.length?topROI.toFixed(1)+'%':'—');
+ setText('metric_profit',filtered.length?topProfit.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽':'—');
  setText('page_label',`Страница ${pageIndex+1} из ${totalPages}`);
  document.getElementById('page_prev').disabled=pageIndex<=0;
  document.getElementById('page_next').disabled=pageIndex>=totalPages-1;
@@ -195,7 +404,7 @@ function drawItems(){
   const info=c.reason?`${esc(status)}: ${esc(c.reason)}`:esc(status);
   const buffHTML=buff?`<a class="linkbuff" target="_blank" rel="noopener noreferrer" href="${esc(buff.url)}" title="${esc(buff.note)}">${buff.direct?'Открыть BUFF ↗':'Поиск на BUFF ↗'}</a>`:'<span class="hint">Нет ссылки BUFF</span>';
   const marketHTML=market?`<a target="_blank" rel="noopener noreferrer" href="${esc(market.url)}" title="${esc(market.note)}">${market.direct?'Карточка Market ↗':'Поиск Market ↗'}</a>`:'<span class="hint">Нет прямой ссылки Market</span>';
-  row.innerHTML=`<td>${esc(c.name)}</td><td>${esc(c.game)}</td><td>${nfmt(c.buff_cny)}</td><td>${nfmt(c.cost_rub)}</td><td class="price">${nfmt(c.market_min_rub)}</td><td class="price">${nfmt(c.average_30d_rub)}</td><td class="num" title="Модель: ${esc(c.price_method||'неизвестна')}">${nfmt(c.sale_rub)}</td><td>${nfmt(c.profit_rub)}</td><td>${nfmt(c.roi_pct)}${Number(c.roi_pct)?'%':''}</td><td>${Number(c.sales_7d)||'—'}</td><td>${Number(c.sales_30d)||'—'}</td><td><span class="tag ${statusClass}" title="${esc(c.reason||'')}">${info}</span></td><td>${buffHTML}</td><td>${marketHTML}</td>`;
+  row.innerHTML=`<td>${esc(c.name)}</td><td>${esc(c.game)}</td><td>${nfmt(c.buff_cny)}</td><td>${nfmt(c.cost_rub)}</td><td class="price">${nfmt(c.market_min_rub)}</td><td class="price">${nfmt(c.average_30d_rub)}</td><td class="num" title="Модель: ${esc(c.price_method||'неизвестна')}">${nfmt(c.sale_rub)}</td><td class="profit-cell">${nfmt(c.profit_rub)}</td><td class="roi-cell">${nfmt(c.roi_pct)}${Number(c.roi_pct)?'%':''}</td><td>${Number(c.sales_7d)||'—'}</td><td>${Number(c.sales_30d)||'—'}</td><td><span class="tag ${statusClass}" title="${esc(c.reason||'')}">${info}</span></td><td>${buffHTML}</td><td>${marketHTML}</td>`;
   body.append(row);
   // Mobile cards show the same filtered candidates as the desktop table.
   const card=document.createElement('article');card.className='skin-card';
@@ -204,7 +413,7 @@ function drawItems(){
   const links=[];
   if(buff)links.push('<a class="linkbuff" target="_blank" rel="noopener noreferrer" href="'+esc(buff.url)+'">'+(buff.direct?'BUFF ↗':'Поиск BUFF ↗')+'</a>');
   if(market)links.push('<a target="_blank" rel="noopener noreferrer" href="'+esc(market.url)+'">Market ↗</a>');
-  card.innerHTML='<div class="skin-title">'+esc(c.name)+'</div><div class="skin-stats">'+vals.map((x,i)=>'<div class="skin-stat '+(i===3?'positive':'')+'">'+esc(x[0])+'<strong>'+esc(x[1])+'</strong></div>').join('')+'</div><div class="skin-links">'+links.join('')+'</div>';
+  card.innerHTML='<div class="skin-card-top"><div class="skin-title">'+esc(c.name)+'</div><span class="roi-badge">'+esc(profitPct)+'% ROI</span></div><div class="skin-stats">'+vals.map((x,i)=>'<div class="skin-stat '+(i===3?'positive':'')+'">'+esc(x[0])+'<strong>'+esc(x[1])+'</strong></div>').join('')+'</div><div class="skin-links">'+links.join('')+'</div>';
   mobile.append(card);
  }
 }
@@ -279,7 +488,7 @@ function render(data){
  setText('baseshape',JSON.stringify(data.base_shape||{},null,2));
 }
 let last='';let monitoring=false;
-async function refresh(){try{const response=await fetch('/api/status',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const status=await response.json();monitoring=status.active;setText('monitorBtn',monitoring?'Остановить мониторинг':'Включить мониторинг');const msg=status.running?'Идёт запрос к API...':status.last_error?'Ошибка: '+status.last_error:status.last_run?'Последняя проверка: '+status.last_run+'; сигналов: '+status.selected+(monitoring?'; следующая: '+status.next_run:''):'Пока не запускался';setText('status',msg);if(last!==status.last_run&&!status.running&&!status.last_error){last=status.last_run;const r=await fetch('/api/result',{cache:'no-store'});if(r.ok)render(await r.json())}}catch(e){setText('status','Нет связи с облачным сервером. Проверь интернет и состояние сервиса Render.')}}
+async function refresh(){try{const response=await fetch('/api/status',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const status=await response.json();monitoring=status.active;setText('monitorBtn',monitoring?'Остановить мониторинг':'Включить мониторинг');const msg=status.running?'Идёт запрос к API...':status.last_error?'Ошибка: '+status.last_error:status.last_run?'Последняя проверка: '+status.last_run+'; сигналов: '+status.selected+(monitoring?'; следующая: '+status.next_run:''):'Пока не запускался';setText('status',msg);setText('cloud_indicator','Сервер на связи');document.getElementById('cloud_indicator').className='server-indicator online';if(last!==status.last_run&&!status.running&&!status.last_error){last=status.last_run;const r=await fetch('/api/result',{cache:'no-store'});if(r.ok)render(await r.json())}}catch(e){setText('status','Нет связи с облачным сервером. Проверь интернет и состояние сервиса Render.');setText('cloud_indicator','Сервер недоступен');document.getElementById('cloud_indicator').className='server-indicator offline';}}
 async function toggleMonitor(){try{if(!monitoring&&!cloudAPIReady)throw Error('Введи API-ключ и сначала запусти сканирование');await api('/api/monitor',{active:!monitoring});refresh()}catch(e){setText('status','Ошибка: '+e.message)}}
 function showCost(){const games=val('game')==='both'?2:1;const pages=+val('pages');const extra=document.getElementById('include_market_info').checked?2*games:0;setText('api-cost',`Оценка: ${2*games*pages} запросов BaseInfos + ${extra?games+' MarketInfo':''} = ${4*games*pages+extra} токенов за цикл. Это не обязательно весь рынок.`)}
 for(const id of ['game','pages','page_size','include_market_info'])document.getElementById(id).addEventListener('change',showCost);
