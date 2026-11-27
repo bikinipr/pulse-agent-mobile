@@ -67,6 +67,20 @@ func settingsFile() string {
 	}
 	return filepath.Join(dir, "PulseArbitrageAgent", "settings.json")
 }
+// The revision is the newest on-disk modification time of the two
+// non-secret preference files. Clients compare it with their browser backup,
+// so a cloud instance that loses its ephemeral files can be restored on visit.
+// Do not include secret files or expose API keys.
+func settingsRevision() int64 {
+    var latest int64
+    for _,path:=range []string{settingsFile(),prefsFile()} {
+        if info,err:=os.Stat(path);err==nil {
+            if stamp:=info.ModTime().UnixNano();stamp>latest {latest=stamp}
+        }
+    }
+    return latest
+}
+
 func loadConfig() Settings {
 	s := defaults()
 	b, e := os.ReadFile(settingsFile())
@@ -1051,9 +1065,9 @@ func (a *App) routes(mux *http.ServeMux) {
 			settings, prefs, key, bot := a.cfg, a.prefs, a.apiKey, a.tgToken
 			a.mu.Unlock()
 			if cloudMode() {
-				jsonResponse(w, 200, map[string]any{"settings": settings, "prefs": prefs, "api_key_configured": len(key) > 0, "telegram_token_configured": len(bot) > 0, "secure_store_available": false, "cloud": true})
+				jsonResponse(w, 200, map[string]any{"settings": settings, "prefs": prefs, "api_key_configured": len(key) > 0, "telegram_token_configured": len(bot) > 0, "secure_store_available": false, "cloud": true, "settings_saved_at": settingsRevision()})
 			} else {
-				jsonResponse(w, 200, map[string]any{"settings": settings, "prefs": prefs, "api_key": key, "telegram_token": bot, "secure_store_available": runtime.GOOS == "windows"})
+				jsonResponse(w, 200, map[string]any{"settings": settings, "prefs": prefs, "api_key": key, "telegram_token": bot, "secure_store_available": runtime.GOOS == "windows", "settings_saved_at": settingsRevision()})
 			}
 			return
 		}
@@ -1111,7 +1125,7 @@ func (a *App) routes(mux *http.ServeMux) {
 			a.tgToken = os.Getenv("TELEGRAM_BOT_TOKEN")
 		}
 		a.mu.Unlock()
-		jsonResponse(w, 200, map[string]bool{"saved": true})
+		jsonResponse(w, 200, map[string]any{"saved": true, "settings_saved_at": settingsRevision()})
 	})
 	mux.HandleFunc("/api/pulse/extra", a.extraHandler)
 	mux.HandleFunc("/api/scan", func(w http.ResponseWriter, r *http.Request) {
