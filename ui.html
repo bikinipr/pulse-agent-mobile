@@ -248,7 +248,7 @@ details[open]:not(.fold-section):not(.fold-inset)>summary{color:var(--tp-teal-br
 <label><input id="exclude_souvenir" type="checkbox"> Сувенирные</label>
 </div><input type="hidden" id="blacklist"></div>
 </div><p class="hint">Тип и качество заполняются автоматически из данных Pulse. Пока предметы не загружены, разрешены все типы и качества. Ужесточение фильтров сразу скрывает неподходящие строки. Чтобы увидеть новые варианты после смягчения фильтра, повтори сканирование.</p></details>
-<div class="actions"><button class="secondary" onclick="saveConfig()">Сохранить на сервере</button><button type="button" class="secondary" onclick="if(confirm('Загрузить настройки сервера? Несохранённые изменения будут потеряны.'))location.reload()">Загрузить с сервера</button><div id="save_feedback" class="hint" role="status" aria-live="polite">Сохрани изменения на сервере. На другом устройстве нажми «Загрузить с сервера» или обнови страницу.</div></div></section>
+<div class="actions"><button class="secondary" onclick="saveConfig()">Сохранить на сервере</button><button type="button" class="secondary" onclick="reloadServerSettings()">Загрузить с сервера</button><div id="save_feedback" class="hint" role="status" aria-live="polite">Проверяю сохранённые настройки…</div></div><p class="hint" style="margin-top:9px">Изменения фильтров сохраняются автоматически. На этом устройстве также хранится резервная копия параметров без API-ключей. Если бесплатный Render потеряет файлы после перезапуска, настройки восстановятся при открытии сайта из этого браузера.</p></section>
 <section class="panel scan-panel" id="pulse-scan"><div class="section-heading"><div><span class="section-overline">02 / ИСТОЧНИК ДАННЫХ</span><h2>Сканирование Pulse</h2></div><span class="section-meta">API</span></div><details class="fold-inset"><summary>Подключение API и параметры сканирования</summary><div class="fold-inner">
 <div class="field"><label for="api_key">API-ключ Pulse</label><div class="keyline"><input id="api_key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ключ на сервере в PULSE_API_KEY" oninput="keyState()"><button type="button" class="secondary" id="show_key" onclick="toggleAPIKey()">Показать</button></div></div>
 <div class="hint"><span id="key_state" class="warn">Ключ не введён</span> · API-ключ хранится в оперативной памяти и, если включена опция ниже, защищённо сохраняется Windows DPAPI для твоего пользователя. В CSV и логи ключ не добавляется.</div>
@@ -316,19 +316,80 @@ function keyState(){const ok=!!val('api_key').trim()||cloudAPIReady;const el=doc
 function toggleAPIKey(){const e=document.getElementById('api_key');e.type=e.type==='password'?'text':'password';setText('show_key',e.type==='password'?'Показать':'Скрыть')}
 function syncExclusions(){const terms=val('blacklist').split(/[,;\n]+/).map(x=>x.trim()).filter(x=>x&&!['sticker','case','souvenir'].includes(x.toLowerCase()));if(checked('exclude_sticker'))terms.push('Sticker');if(checked('exclude_case'))terms.push('Case');if(checked('exclude_souvenir'))terms.push('Souvenir');document.getElementById('blacklist').value=terms.join(', ')}
 async function api(path,payload){const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let data;try{data=await response.json()}catch{throw Error('Сервер вернул не JSON')};if(!response.ok)throw Error(data.error||('HTTP '+response.status));return data}
-let saving=false;
-async function saveConfig(){
- if(saving)return false;
- const msg=document.getElementById('save_feedback');saving=true;msg.className='hint';msg.textContent='Сохранение настроек…';
+
+/* Non-secret settings backup. Render free services can lose on-disk files
+   on restart, so restore the last confirmed version from this browser.
+   The server revision is authoritative when both copies are present. */
+const SETTINGS_BACKUP_ID='pulse-agent-configuration-v1';
+let settingsReady=false;
+let saveTimer=0;
+let savingPromise=null;
+function readSettingsBackup(){
  try{
-  syncExclusions();
-  const settings={};for(const id of numberIds){const raw=val(id);const v=Number(raw);if(raw===''||!Number.isFinite(v))throw Error('Неправильное число в поле '+id);settings[id]=v}
-  for(const id of textIds){settings[id]=val(id)}
-  const prefs={};for(const id of prefsValue){prefs[id]=['pages','page_size','extra_days'].includes(id)?Number(val(id)):val(id)}for(const id of prefsBool){prefs[id]=checked(id)}
-  await api('/api/all-settings',{settings,prefs,api_key:'',telegram_token:''});
-  msg.textContent='✓ Настройки сохранены на сервере: '+new Date().toLocaleTimeString('ru-RU')+'.';msg.className='save-note';return true
- }catch(e){msg.textContent='Ошибка сохранения: '+e.message;msg.className='error-note';return false}
- finally{saving=false}
+  const raw=localStorage.getItem(SETTINGS_BACKUP_ID);
+  if(!raw)return null;
+  const backup=JSON.parse(raw);
+  return backup&&backup.version===1&&Number.isFinite(backup.savedAt)&&backup.savedAt>0&&
+   backup.settings&&typeof backup.settings==='object'&&backup.prefs&&typeof backup.prefs==='object'
+    ?backup:null;
+ }catch{return null}
+}
+function writeSettingsBackup(settings,prefs,savedAt){
+ // No API keys or tokens. Never store them in browser storage.
+ if(!settings||!prefs||!Number.isFinite(Number(savedAt))||Number(savedAt)<=0)return false;
+ try{
+  localStorage.setItem(SETTINGS_BACKUP_ID,JSON.stringify({
+   version:1,savedAt:Number(savedAt),settings,prefs
+  }));
+  return true;
+ }catch{return false}
+}
+function reloadServerSettings(){
+ if(!confirm('Загрузить только настройки сервера? Локальная резервная копия будет заменена. Если сервер сбросился, прежние параметры могут быть потеряны.'))return;
+ try{localStorage.removeItem(SETTINGS_BACKUP_ID)}catch{}
+ location.reload();
+}
+function scheduleSettingsSave(){
+ if(!settingsReady)return;
+ clearTimeout(saveTimer);
+ const feedback=document.getElementById('save_feedback');
+ feedback.textContent='Есть изменения — автосохранение…';
+ feedback.className='hint';
+ saveTimer=setTimeout(()=>{void saveConfig()},1100);
+}
+async function saveConfig(){
+ // Wait for an in-flight POST and then write the latest field values, rather
+ // than dropping a save or reporting success for an older state.
+ if(savingPromise)await savingPromise;
+ const task=(async()=>{
+  const msg=document.getElementById('save_feedback');
+  msg.className='hint';msg.textContent='Сохранение настроек…';
+  try{
+   syncExclusions();
+   const settings={};
+   for(const id of numberIds){
+    const raw=val(id);const v=Number(raw);
+    if(raw===''||!Number.isFinite(v))throw Error('Неправильное число в поле '+id);
+    settings[id]=v
+   }
+   for(const id of textIds)settings[id]=val(id);
+   const prefs={};
+   for(const id of prefsValue)prefs[id]=['pages','page_size','extra_days'].includes(id)?Number(val(id)):val(id);
+   for(const id of prefsBool)prefs[id]=checked(id);
+   const result=await api('/api/all-settings',{settings,prefs,api_key:'',telegram_token:''});
+   if(result.saved!==true)throw Error('Сервер не подтвердил запись настроек');
+   const hasBackup=writeSettingsBackup(settings,prefs,result.settings_saved_at);
+   msg.textContent=(hasBackup?'✓ Настройки сохранены на сервере и в браузере':'✓ Настройки сохранены на сервере, но браузер не разрешил создать резервную копию')+
+    ' · '+new Date().toLocaleTimeString('ru-RU');
+   msg.className=hasBackup?'save-note':'warn';
+   return true;
+  }catch(e){
+   msg.textContent='Ошибка сохранения: '+e.message;msg.className='error-note';
+   return false;
+  }
+ })();
+ savingPromise=task;
+ try{return await task}finally{if(savingPromise===task)savingPromise=null}
 }
 function pulseRequest(){return {mode:'pulse',pulse:{pages:+val('pages'),page_size:+val('page_size'),game:val('game'),include_market_info:checked('include_market_info')},api:{key:val('api_key')},verify_market:checked('verify_market'),telegram:{enabled:checked('telegram_enabled'),bot_token:val('telegram_token'),chat_id:val('telegram_chat')}}}
 async function scanLive(){try{if(!cloudAPIReady)throw Error('Добавь PULSE_API_KEY в переменные сервера');if(!await saveConfig())throw Error('Не удалось сохранить настройки');await api('/api/scan',pulseRequest());setText('status','Сканирование запущено. Ожидается ответ TradeOn API...')}catch(e){setText('status','Ошибка: '+e.message)}}
@@ -494,9 +555,43 @@ function showCost(){const games=val('game')==='both'?2:1;const pages=+val('pages
 for(const id of ['game','pages','page_size','include_market_info'])document.getElementById(id).addEventListener('change',showCost);
 document.getElementById('extra_game').addEventListener('change',()=>updatePickers(lastData));
 for(const id of [...numberIds,'item_type','quality','exclude_sticker','exclude_case','exclude_souvenir'])document.getElementById(id).addEventListener('change',()=>{pageIndex=0;drawItems()});
+// Autosave all adjustable filters and API preferences without consuming Pulse
+// tokens. No credentials are included in the persisted configuration.
+const configurableFieldIds=[...new Set([...numberIds,...textIds,...prefsValue,...prefsBool])];
+for(const id of configurableFieldIds){
+ const el=document.getElementById(id);
+ if(!el||el.type==='hidden')continue;
+ el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',scheduleSettingsSave);
+}
 showCost();
 (async()=>{
- try{const response=await fetch('/api/all-settings',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();
+ try{
+  const response=await fetch('/api/all-settings',{cache:'no-store'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  const backup=readSettingsBackup();
+  const serverRevision=Number(data.settings_saved_at)||0;
+  let restored=false;
+  let restoreError='';
+  if(data.cloud===true && backup && backup.savedAt>serverRevision){
+   try{
+    const result=await api('/api/all-settings',{
+     settings:backup.settings,prefs:backup.prefs,api_key:'',telegram_token:''
+    });
+    if(result.saved!==true)throw Error('Сервер не подтвердил восстановление');
+    data.settings=backup.settings;
+    data.prefs=backup.prefs;
+    data.settings_saved_at=result.settings_saved_at;
+    restored=true;
+   }catch(e){
+    restoreError='Не удалось автоматически восстановить резервную копию: '+e.message;
+   }
+  }
+  // Keep browser and server copies aligned; never replace a newer browser
+  // backup with defaults from a just-reset Render instance.
+  if(!backup || Number(data.settings_saved_at)>backup.savedAt || restored){
+   writeSettingsBackup(data.settings,data.prefs,data.settings_saved_at)
+  }
   for(const id of ids){if(data.settings && data.settings[id]!==undefined)setVal(id,data.settings[id])}
   for(const id of prefsValue){if(data.prefs && data.prefs[id]!==undefined)setVal(id,data.prefs[id])}
   for(const id of prefsBool){if(data.prefs && data.prefs[id]!==undefined)document.getElementById(id).checked=!!data.prefs[id]}
@@ -510,7 +605,16 @@ showCost();
   document.getElementById('telegram_token').disabled=true;
   document.getElementById('telegram_token').placeholder=data.telegram_token_configured?'Настроен на сервере':'Укажи TELEGRAM_BOT_TOKEN на хостинге';
   keyState();showCost();
-  setText('save_feedback',cloudAPIReady?'API подключён на сервере. Загружены общие настройки для телефона и ПК.':'API не настроен: добавь PULSE_API_KEY в настройки хостинга.');
+  if(restoreError){
+   setText('save_feedback',restoreError+' · Резервная копия осталась в этом браузере.');
+   document.getElementById('save_feedback').className='error-note';
+  }else if(restored){
+   setText('save_feedback','✓ Настройки автоматически восстановлены из резервной копии браузера после сброса Render.');
+   document.getElementById('save_feedback').className='save-note';
+  }else{
+   setText('save_feedback',cloudAPIReady?'✓ Настройки загружены с сервера. Автосохранение включено.':'API-ключ Pulse не настроен; остальные параметры можно сохранять.');
+  }
+  settingsReady=true;
  }catch(e){setText('save_feedback','Не удалось загрузить настройки: '+e.message)}
  try{const r=await fetch('/api/result',{cache:'no-store'});if(r.ok)render(await r.json())}catch{}
  refresh();setInterval(refresh,2500)
